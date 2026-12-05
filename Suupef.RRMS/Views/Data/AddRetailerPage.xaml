@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Suupef.RRMS.Views.Data.AddRetailerPage"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <Label
+                Text="Add Retailer"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#800000" />
+
+            <Label
+                Text="Enter retailer information"
+                FontSize="14"
+                TextColor="Gray" />
+
+            <Entry
+                x:Name="RetailerNameEntry"
+                Placeholder="Retailer Name"
+                HeightRequest="55" />
+
+            <Entry
+                x:Name="ShopNameEntry"
+                Placeholder="Shop Name"
+                HeightRequest="55" />
+
+            <Entry
+                x:Name="MobileEntry"
+                Placeholder="Mobile Number"
+                Keyboard="Telephone"
+                MaxLength="15"
+                HeightRequest="55" />
+
+            <BoxView
+                HeightRequest="1"
+                Color="#EEEEEE"
+                Margin="0,5" />
+
+            <Label
+                Text="Location Details"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="#800000" />
+
+            <Button
+                x:Name="LocationButton"
+                Text="Get Current Location"
+                BackgroundColor="#800000"
+                TextColor="White"
+                CornerRadius="10"
+                HeightRequest="52"
+                Clicked="OnGetLocationClicked" />
+
+            <Label
+                x:Name="LocationStatusLabel"
+                Text="Location not captured"
+                FontSize="13"
+                TextColor="Gray" />
+
+            <Label
+                Text="Note: Keep device location and internet access enabled for better location accuracy."
+                FontSize="12"
+                TextColor="Gray"
+                LineBreakMode="WordWrap" />
+
+            <Label
+                x:Name="CoordinatesLabel"
+                Text=""
+                FontSize="12"
+                TextColor="Gray" />
+
+            <Button
+                Text="Save Retailer"
+                BackgroundColor="#800000"
+                TextColor="White"
+                CornerRadius="10"
+                HeightRequest="55"
+                Margin="0,15,0,0"
+                Clicked="OnSaveClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

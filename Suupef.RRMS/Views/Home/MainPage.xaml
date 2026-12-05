@@ -33,7 +33,7 @@
                     CornerRadius="14"
                     FontSize="20"
                     FontAttributes="Bold"
-                    Clicked="OnFeatureClicked"  />
+                    Clicked="OnAddDataClicked"  />
 
                 <Button
                     Text="▤  View Data"

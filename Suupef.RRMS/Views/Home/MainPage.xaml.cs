@@ -1,4 +1,5 @@
 ﻿using Suupef.RRMS.Views.Shared;
+using Suupef.RRMS.Views.Data;
 namespace Suupef.RRMS;
 
 public partial class MainPage : ContentPage
@@ -21,4 +22,8 @@ public partial class MainPage : ContentPage
 			nameof(FeatureNotImplementedPage));
 	}
 
+	private async void OnAddDataClicked(object? sender, EventArgs e)
+	{
+		await Shell.Current.GoToAsync(nameof(AddRetailerPage));
+	}
 }
