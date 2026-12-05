@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Suupef.RRMS.MainPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25,55,25,25" Spacing="0">
+
+            <Label
+                Text="Suupef RRMS"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#800000" />
+
+            <Label
+                Text="Retailer Relationship Management System"
+                FontSize="12"
+                TextColor="Gray"
+                Margin="0,8,0,28" />
+
+            <VerticalStackLayout Spacing="15">
+
+                <Button
+                    Text="＋  Add Data"
+                    HeightRequest="72"
+                    BackgroundColor="White"
+                    TextColor="#800000"
+                    BorderColor="#EEEEEE"
+                    BorderWidth="1"
+                    CornerRadius="14"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Clicked="OnFeatureClicked"  />
+
+                <Button
+                    Text="▤  View Data"
+                    HeightRequest="72"
+                    BackgroundColor="White"
+                    TextColor="#800000"
+                    BorderColor="#EEEEEE"
+                    BorderWidth="1"
+                    CornerRadius="14"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Clicked="OnFeatureClicked"  />
+
+                <Button
+                    Text="⌖  View Nearby"
+                    HeightRequest="72"
+                    BackgroundColor="White"
+                    TextColor="#800000"
+                    BorderColor="#EEEEEE"
+                    BorderWidth="1"
+                    CornerRadius="14"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Clicked="OnFeatureClicked"  />
+
+                <Button
+                    Text="⚙  Settings"
+                    HeightRequest="72"
+                    BackgroundColor="White"
+                    TextColor="#800000"
+                    BorderColor="#EEEEEE"
+                    BorderWidth="1"
+                    CornerRadius="14"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Clicked="OnFeatureClicked"  />
+
+            </VerticalStackLayout>
+
+
+<HorizontalStackLayout
+    HorizontalOptions="Center"
+    Margin="0,40,0,15"
+    Spacing="4">
+
+    <Label
+        Text="Made By"
+        FontSize="14"
+        TextColor="Gray"
+        VerticalOptions="Center" />
+
+    <Label
+        Text="Aashish Raj"
+        FontSize="14"
+        TextColor="#800000"
+        TextDecorations="Underline"
+        VerticalOptions="Center">
+
+        <Label.GestureRecognizers>
+            <TapGestureRecognizer
+                Tapped="OnWebsiteTapped" />
+        </Label.GestureRecognizers>
+
+    </Label>
+
+</HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
