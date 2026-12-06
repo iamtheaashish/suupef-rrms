@@ -74,32 +74,66 @@
             </VerticalStackLayout>
 
 
+
 <HorizontalStackLayout
     HorizontalOptions="Center"
     Margin="0,40,0,15"
-    Spacing="4">
+    Spacing="12"
+    VerticalOptions="Center">
 
-    <Label
-        Text="Made By"
-        FontSize="14"
-        TextColor="Gray"
-        VerticalOptions="Center" />
+    <!-- GitHub Source Code -->
+    <HorizontalStackLayout Spacing="4">
+        <Image
+            Source="github.png"
+            WidthRequest="16"
+            HeightRequest="16"
+            VerticalOptions="Center" />
 
+        <Label
+            Text="Source Code"
+            FontSize="8"
+            TextColor="#800000"
+            TextDecorations="Underline"
+            VerticalOptions="Center">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer
+                    Tapped="OnSourceCodeTapped" />
+            </Label.GestureRecognizers>
+        </Label>
+    </HorizontalStackLayout>
+
+    <Label Text="|" TextColor="Gray" />
+
+    <!-- MIT License -->
     <Label
-        Text="Aashish Raj"
-        FontSize="14"
+        Text="MIT License"
+        FontSize="8"
         TextColor="#800000"
         TextDecorations="Underline"
         VerticalOptions="Center">
+        <Label.GestureRecognizers>
+            <TapGestureRecognizer
+                Tapped="OnLicenseTapped" />
+        </Label.GestureRecognizers>
+    </Label>
 
+    <Label Text="|" TextColor="Gray" />
+
+    <!-- Personal Website -->
+    <Label
+        Text="Aashish Raj"
+        FontSize="8"
+        TextColor="#800000"
+        TextDecorations="Underline"
+        VerticalOptions="Center">
         <Label.GestureRecognizers>
             <TapGestureRecognizer
                 Tapped="OnWebsiteTapped" />
         </Label.GestureRecognizers>
-
     </Label>
 
 </HorizontalStackLayout>
+
 
         </VerticalStackLayout>
     </ScrollView>

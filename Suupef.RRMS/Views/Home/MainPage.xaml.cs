@@ -16,6 +16,18 @@ public partial class MainPage : ContentPage
 	}
 
 
+private async void OnSourceCodeTapped(object sender, TappedEventArgs e)
+{
+    await Launcher.OpenAsync("https://github.com/iamtheaashish/suupef-rrms");
+}
+
+private async void OnLicenseTapped(object sender, TappedEventArgs e)
+{
+    await Launcher.OpenAsync("https://github.com/iamtheaashish/suupef-rrms/blob/main/LICENSE");
+}
+
+
+
 	private async void OnFeatureClicked(object? sender, EventArgs e)
 	{
 		await Shell.Current.GoToAsync(
