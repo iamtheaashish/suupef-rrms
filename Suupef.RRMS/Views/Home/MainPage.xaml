@@ -11,9 +11,10 @@
 
             <Label
                 Text="Suupef RRMS"
-                FontSize="28"
+                FontSize="30"
                 FontAttributes="Bold"
-                TextColor="#800000" />
+                TextColor="#800000"
+                CharacterSpacing="0.3" />
 
             <Label
                 Text="Retailer Relationship Management System"
@@ -57,7 +58,7 @@
                     CornerRadius="14"
                     FontSize="20"
                     FontAttributes="Bold"
-                    Clicked="OnFeatureClicked"  />
+                    Clicked="OnViewNearbyClicked"  />
 
                 <Button
                     Text="⚙  Settings"

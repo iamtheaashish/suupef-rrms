@@ -1,5 +1,5 @@
-﻿
-using Suupef.RRMS.Views.Shared;
+﻿using Suupef.RRMS.Views.Shared;
+using Suupef.RRMS.Views.Home;
 
 namespace Suupef.RRMS;
 
@@ -12,6 +12,10 @@ public partial class App : Application
         Routing.RegisterRoute(
             nameof(FeatureNotImplementedPage),
             typeof(FeatureNotImplementedPage));
+
+        Routing.RegisterRoute(
+            nameof(NearbyRetailersPage),
+            typeof(NearbyRetailersPage));
     }
 
     protected override Window CreateWindow(IActivationState? activationState)

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Suupef.RRMS.Data;
 using Suupef.RRMS.Views.Data;
+using Suupef.RRMS.Views.Home;
 
 namespace Suupef.RRMS;
 
@@ -35,6 +36,7 @@ public static class MauiProgram
 		builder.Services.AddTransient<ViewRetailerPage>();
 		builder.Services.AddTransient<RetailerDetailsPage>();
 		builder.Services.AddTransient<EditRetailerPage>();
+        builder.Services.AddTransient<NearbyRetailersPage>();
 
         var app = builder.Build();
 

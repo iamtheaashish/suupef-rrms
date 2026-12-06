@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Suupef.RRMS.Views.Home.NearbyRetailersPage"
+    Title="Nearby Retailers"
+    BackgroundColor="#F8F8F8">
+
+    <Grid Padding="16"
+          RowDefinitions="Auto,*"
+          RowSpacing="16">
+
+        <Button
+            Grid.Row="0"
+            Text="Refresh"
+            Clicked="OnRefreshClicked"
+            BackgroundColor="#800000"
+            TextColor="White"
+            CornerRadius="10"
+            HeightRequest="48"
+            x:Name="RefreshButton" />
+
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Retailers}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="10">
+
+                    <Label
+                        Text="No nearby retailers found."
+                        FontSize="16"
+                        TextColor="Gray"
+                        HorizontalOptions="Center" />
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#EEEEEE"
+                        StrokeThickness="1"
+                        Padding="16"
+                        Margin="0,0,0,12">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="{Binding RetailerName}"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#800000" />
+
+                            <Label
+                                Text="{Binding ShopName}"
+                                FontSize="15"
+                                TextColor="#555555" />
+
+                            <Button
+                                Text="Go To Location"
+                                Clicked="OnGoToLocationClicked"
+                                BackgroundColor="#800000"
+                                TextColor="White"
+                                CornerRadius="8"
+                                HeightRequest="42" />
+
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <ActivityIndicator
+            Grid.RowSpan="2"
+            x:Name="LoadingIndicator"
+            IsRunning="False"
+            IsVisible="False"
+            Color="#800000"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
+
+    </Grid>
+</ContentPage>

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Suupef.RRMS.Data")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a7f349893a717d73b368b9b74132f79e0c7be41")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80c524279228b18deb82c43076fc3de2a4a9b109")]
 [assembly: System.Reflection.AssemblyProductAttribute("Suupef.RRMS.Data")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Suupef.RRMS.Data")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -12,7 +12,7 @@
 *.suo
 *.userosscache
 
-# Android
+# Android build artifacts
 *.apk
 *.aab
 *.jks
@@ -32,3 +32,12 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Build and IDE caches
+.vscode/
+*.cache
+
+# Generated databases
+*.db
+*.db-shm
+*.db-wal
