@@ -25,4 +25,8 @@ public class Retailer
 
     [Range(-90, 90)]
     public double Latitude { get; set; }
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public DateTime? ModifiedAt { get; set; }
 }

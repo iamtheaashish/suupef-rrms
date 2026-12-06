@@ -24,7 +24,7 @@
             <VerticalStackLayout Spacing="15">
 
                 <Button
-                    Text="＋  Add Data"
+                    Text="＋  Add Retailer"
                     HeightRequest="72"
                     BackgroundColor="White"
                     TextColor="#800000"
@@ -36,7 +36,7 @@
                     Clicked="OnAddDataClicked"  />
 
                 <Button
-                    Text="▤  View Data"
+                    Text="▤  View Retailers"
                     HeightRequest="72"
                     BackgroundColor="White"
                     TextColor="#800000"
@@ -45,7 +45,7 @@
                     CornerRadius="14"
                     FontSize="20"
                     FontAttributes="Bold"
-                    Clicked="OnFeatureClicked"  />
+                    Clicked="OnViewDataClicked"  />
 
                 <Button
                     Text="⌖  View Nearby"

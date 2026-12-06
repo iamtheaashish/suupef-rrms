@@ -1,0 +1,112 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Suupef.RRMS.Views.Data.RetailerDetailsPage"
+    >
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label
+                Text="Retailer Details"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#800000"/>
+
+            <Border Padding="16" Stroke="#E5E5E5"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Basic Information"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#800000"/>
+
+                    <Label Text="Retailer ID" TextColor="Gray"/>
+                    <Label x:Name="IdLabel" FontSize="16"/>
+
+                    <Label Text="Retailer Name" TextColor="Gray"/>
+                    <Label x:Name="RetailerNameLabel" FontSize="16"/>
+
+                    <Label Text="Shop Name" TextColor="Gray"/>
+                    <Label x:Name="ShopNameLabel" FontSize="16"/>
+
+                    <Label Text="Mobile Number" TextColor="Gray"/>
+                    <Label x:Name="MobileLabel" FontSize="16"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" Stroke="#E5E5E5"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Location Information"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#800000"/>
+
+                    <Label Text="Latitude" TextColor="Gray"/>
+                    <Label x:Name="LatitudeLabel" FontSize="16"/>
+
+                    <Label Text="Longitude" TextColor="Gray"/>
+                    <Label x:Name="LongitudeLabel" FontSize="16"/>
+
+                    <Button
+                        Text="Open in Google Maps"
+                        BackgroundColor="#800000"
+                        TextColor="White"
+                        Clicked="OnOpenMapClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" Stroke="#E5E5E5"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Record Information"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#800000"/>
+
+                    <Label Text="Created At" TextColor="Gray"/>
+                    <Label x:Name="CreatedAtLabel" FontSize="16"/>
+
+                    <Label Text="Modified At" TextColor="Gray"/>
+                    <Label x:Name="ModifiedAtLabel" FontSize="16"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+
+<Border BackgroundColor="White"
+        Stroke="#E5E5E5"
+        StrokeShape="RoundRectangle 16"
+        Padding="16">
+
+    <VerticalStackLayout Spacing="12">
+
+        <Button
+            Text="Edit Retailer"
+            BackgroundColor="#800000"
+            TextColor="White"
+            CornerRadius="10"
+            HeightRequest="48"
+            Clicked="OnEditClicked"/>
+
+        <Button
+            Text="Delete Retailer"
+            BackgroundColor="#B3261E"
+            TextColor="White"
+            CornerRadius="10"
+            HeightRequest="48"
+            Clicked="OnDeleteClicked"/>
+
+    </VerticalStackLayout>
+</Border>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

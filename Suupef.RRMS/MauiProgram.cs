@@ -32,6 +32,9 @@ public static class MauiProgram
             options.UseSqlite($"Filename={dbPath}"));
 
         builder.Services.AddTransient<AddRetailerPage>();
+		builder.Services.AddTransient<ViewRetailerPage>();
+		builder.Services.AddTransient<RetailerDetailsPage>();
+		builder.Services.AddTransient<EditRetailerPage>();
 
         var app = builder.Build();
 

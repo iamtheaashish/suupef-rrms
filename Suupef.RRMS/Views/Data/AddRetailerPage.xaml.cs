@@ -87,7 +87,9 @@ public partial class AddRetailerPage : ContentPage
             ShopName = ShopNameEntry.Text.Trim(),
             Mobile = MobileEntry.Text.Trim(),
             Latitude = _latitude.Value,
-            Longitude = _longitude.Value
+            Longitude = _longitude.Value,
+            CreatedAt = DateTime.UtcNow,
+            ModifiedAt = null
         };
 
         try

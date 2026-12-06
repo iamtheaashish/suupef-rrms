@@ -12,28 +12,36 @@ public partial class AppShell : Shell
 
         Routing.RegisterRoute(
             nameof(AddRetailerPage),
-            new RetailerRouteFactory());
+            new RetailerRouteFactory<AddRetailerPage>());
+
+        Routing.RegisterRoute(
+            nameof(ViewRetailerPage),
+            new RetailerRouteFactory<ViewRetailerPage>());
+
+		Routing.RegisterRoute(
+			nameof(RetailerDetailsPage),
+			new RetailerRouteFactory<RetailerDetailsPage>());
+
+		Routing.RegisterRoute(
+			nameof(EditRetailerPage), 
+			new RetailerRouteFactory<EditRetailerPage>());
     }
 }
 
-
-
-public class RetailerRouteFactory : RouteFactory
+public class RetailerRouteFactory<TPage> : RouteFactory
+    where TPage : Page
 {
     public override Element GetOrCreate()
     {
-        var services = Application.Current!
+        return Application.Current!
             .Handler!
             .MauiContext!
-            .Services;
-
-        return services.GetRequiredService<AddRetailerPage>();
+            .Services
+            .GetRequiredService<TPage>();
     }
 
     public override Element GetOrCreate(IServiceProvider services)
     {
-        return services.GetRequiredService<AddRetailerPage>();
+        return services.GetRequiredService<TPage>();
     }
 }
-
-
