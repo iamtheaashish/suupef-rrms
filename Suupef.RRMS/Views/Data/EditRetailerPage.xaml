@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -5,99 +6,156 @@
     BackgroundColor="#F7F7F9">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="16">
+        <VerticalStackLayout Padding="20" Spacing="18">
 
-            <VerticalStackLayout Spacing="4">
-                <Label Text="Edit Retailer"
-                       FontSize="26"
-                       FontAttributes="Bold"
-                       TextColor="#800000"/>
+            <!-- Page Header -->
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    Text="Edit Retailer"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="#292929"/>
 
-                <Label Text="Update retailer information"
-                       FontSize="13"
-                       TextColor="Gray"/>
+                <Label
+                    Text="Update retailer information"
+                    FontSize="14"
+                    TextColor="#777777"/>
             </VerticalStackLayout>
 
-            <Border BackgroundColor="White"
-                    Stroke="#E5E5E5"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="18">
+            <!-- Retailer Information -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E5E5"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="18">
 
-                <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout Spacing="15">
 
-                    <Label Text="Retailer Information"
-                           FontSize="18"
-                           FontAttributes="Bold"
-                           TextColor="#800000"/>
+                    <Label
+                        Text="Retailer Information"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#800000"/>
 
-                    <Label Text="Retailer Name" TextColor="Gray"/>
-                    <Entry x:Name="RetailerNameEntry"
-                           Placeholder="Enter retailer name"/>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Retailer Name"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#555555"/>
+                        <Entry
+                            x:Name="RetailerNameEntry"
+                            Placeholder="Enter retailer name"
+                            HeightRequest="48"
+                            BackgroundColor="#F7F7F9"/>
+                    </VerticalStackLayout>
 
-                    <Label Text="Shop Name" TextColor="Gray"/>
-                    <Entry x:Name="ShopNameEntry"
-                           Placeholder="Enter shop name"/>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Shop Name"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#555555"/>
+                        <Entry
+                            x:Name="ShopNameEntry"
+                            Placeholder="Enter shop name"
+                            HeightRequest="48"
+                            BackgroundColor="#F7F7F9"/>
+                    </VerticalStackLayout>
 
-                    <Label Text="Mobile Number" TextColor="Gray"/>
-                    <Entry x:Name="MobileEntry"
-                           Placeholder="10-digit mobile number"
-                           Keyboard="Telephone"
-                           MaxLength="10"/>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Mobile Number"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#555555"/>
+                        <Entry
+                            x:Name="MobileEntry"
+                            Placeholder="Enter mobile number"
+                            Keyboard="Telephone"
+                            MaxLength="10"
+                            HeightRequest="48"
+                            BackgroundColor="#F7F7F9"/>
+                    </VerticalStackLayout>
 
                 </VerticalStackLayout>
             </Border>
 
-            
-<Border BackgroundColor="White"
-        Stroke="#E5E5E5"
-        StrokeShape="RoundRectangle 16"
-        Padding="18">
+            <!-- Location Information -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E5E5"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="18">
 
-    <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout Spacing="15">
 
-        <Label Text="Location Information"
-               FontSize="18"
-               FontAttributes="Bold"
-               TextColor="#800000"/>
+                    <Label
+                        Text="Location Information"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#800000"/>
 
-        <Button Text="Use Current Location"
+                    <Button
+                        Text="Use Current Location"
+                        BackgroundColor="#800000"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Clicked="OnGetCurrentLocationClicked"/>
+
+                    <Label
+                        x:Name="LocationStatusLabel"
+                        FontSize="12"
+                        TextColor="#777777"/>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Latitude"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#555555"/>
+                        <Entry
+                            x:Name="LatitudeEntry"
+                            Placeholder="Enter latitude"
+                            Keyboard="Numeric"
+                            HeightRequest="48"
+                            BackgroundColor="#F7F7F9"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Longitude"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#555555"/>
+                        <Entry
+                            x:Name="LongitudeEntry"
+                            Placeholder="Enter longitude"
+                            Keyboard="Numeric"
+                            HeightRequest="48"
+                            BackgroundColor="#F7F7F9"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Actions -->
+            <Button
+                Text="Save Changes"
                 BackgroundColor="#800000"
                 TextColor="White"
-                CornerRadius="10"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="50"
+                Clicked="OnSaveClicked"/>
+
+            <Button
+                Text="Cancel"
+                BackgroundColor="#EEEEEE"
+                TextColor="#333333"
+                FontAttributes="Bold"
+                CornerRadius="12"
                 HeightRequest="48"
-                Clicked="OnGetCurrentLocationClicked"/>
-
-        <Label x:Name="LocationStatusLabel"
-               FontSize="12"
-               TextColor="Gray"/>
-
-        <Label Text="Latitude" TextColor="Gray"/>
-        <Entry x:Name="LatitudeEntry"
-               Placeholder="Enter latitude"
-               Keyboard="Numeric"/>
-
-        <Label Text="Longitude" TextColor="Gray"/>
-        <Entry x:Name="LongitudeEntry"
-               Placeholder="Enter longitude"
-               Keyboard="Numeric"/>
-
-    </VerticalStackLayout>
-</Border>
-
-
-            <Button Text="Save Changes"
-                    BackgroundColor="#800000"
-                    TextColor="White"
-                    CornerRadius="10"
-                    HeightRequest="48"
-                    Clicked="OnSaveClicked"/>
-
-            <Button Text="Cancel"
-                    BackgroundColor="#EEEEEE"
-                    TextColor="#333333"
-                    CornerRadius="10"
-                    HeightRequest="46"
-                    Clicked="OnCancelClicked"/>
+                Clicked="OnCancelClicked"/>
 
         </VerticalStackLayout>
     </ScrollView>

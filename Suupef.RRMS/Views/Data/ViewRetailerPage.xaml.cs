@@ -265,4 +265,38 @@ public partial class ViewRetailerPage : ContentPage
 
         await LoadRetailersAsync(true);
     }
+
+
+    private async void OnCallClicked(object? sender, EventArgs e)
+    {
+        if (sender is not Button button ||
+            button.BindingContext is not Retailer retailer)
+            return;
+
+        var phone = new string(
+            retailer.Mobile.Where(char.IsDigit).ToArray());
+
+        if (string.IsNullOrWhiteSpace(phone))
+            return;
+
+        await Launcher.Default.OpenAsync($"tel:{phone}");
+    }
+
+    private async void OnWhatsAppClicked(object? sender, EventArgs e)
+    {
+        if (sender is not Button button ||
+            button.BindingContext is not Retailer retailer)
+            return;
+
+        var phone = new string(
+            retailer.Mobile.Where(char.IsDigit).ToArray());
+
+        if (string.IsNullOrWhiteSpace(phone))
+            return;
+
+        var url = $"https://wa.me/{phone}";
+
+        await Launcher.Default.OpenAsync(url);
+    }
+
 }

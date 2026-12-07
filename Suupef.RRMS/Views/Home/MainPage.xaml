@@ -3,140 +3,138 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Suupef.RRMS.MainPage"
-    BackgroundColor="White"
+    BackgroundColor="#F7F7F9"
     Shell.NavBarIsVisible="False">
 
     <ScrollView>
-        <VerticalStackLayout Padding="25,55,25,25" Spacing="0">
+        <VerticalStackLayout Padding="20,45,20,24" Spacing="0">
 
-            <Label
-                Text="Suupef RRMS"
-                FontSize="30"
-                FontAttributes="Bold"
-                TextColor="#800000"
-                CharacterSpacing="0.3" />
+            <!-- App Header -->
+            <VerticalStackLayout Spacing="6" Margin="0,0,0,28">
+                <Label
+                    Text="Suupef RRMS"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="#800000"
+                    CharacterSpacing="0.3"/>
 
-            <Label
-                Text="Retailer Relationship Management System"
-                FontSize="12"
-                TextColor="Gray"
-                Margin="0,8,0,28" />
+                <Label
+                    Text="Retailer Relationship Management System"
+                    FontSize="13"
+                    TextColor="#777777"/>
+            </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="15">
+            <!-- Navigation Cards -->
+            <VerticalStackLayout Spacing="14">
 
                 <Button
-                    Text="＋  Add Retailer"
-                    HeightRequest="72"
+                    Text="＋   Add Retailer"
+                    HeightRequest="68"
                     BackgroundColor="White"
                     TextColor="#800000"
-                    BorderColor="#EEEEEE"
+                    BorderColor="#E5E5E5"
                     BorderWidth="1"
                     CornerRadius="14"
-                    FontSize="20"
+                    FontSize="17"
                     FontAttributes="Bold"
-                    Clicked="OnAddDataClicked"  />
+                    HorizontalOptions="Fill"
+                    Clicked="OnAddDataClicked"/>
 
                 <Button
-                    Text="▤  View Retailers"
-                    HeightRequest="72"
+                    Text="▤   View Retailers"
+                    HeightRequest="68"
                     BackgroundColor="White"
                     TextColor="#800000"
-                    BorderColor="#EEEEEE"
+                    BorderColor="#E5E5E5"
                     BorderWidth="1"
                     CornerRadius="14"
-                    FontSize="20"
+                    FontSize="17"
                     FontAttributes="Bold"
-                    Clicked="OnViewDataClicked"  />
+                    HorizontalOptions="Fill"
+                    Clicked="OnViewDataClicked"/>
 
                 <Button
-                    Text="⌖  View Nearby"
-                    HeightRequest="72"
+                    Text="⌖   View Nearby"
+                    HeightRequest="68"
                     BackgroundColor="White"
                     TextColor="#800000"
-                    BorderColor="#EEEEEE"
+                    BorderColor="#E5E5E5"
                     BorderWidth="1"
                     CornerRadius="14"
-                    FontSize="20"
+                    FontSize="17"
                     FontAttributes="Bold"
-                    Clicked="OnViewNearbyClicked"  />
+                    HorizontalOptions="Fill"
+                    Clicked="OnViewNearbyClicked"/>
 
                 <Button
-                    Text="⚙  Settings"
-                    HeightRequest="72"
+                    Text="⚙   Settings"
+                    HeightRequest="68"
                     BackgroundColor="White"
                     TextColor="#800000"
-                    BorderColor="#EEEEEE"
+                    BorderColor="#E5E5E5"
                     BorderWidth="1"
                     CornerRadius="14"
-                    FontSize="20"
+                    FontSize="17"
                     FontAttributes="Bold"
-                    Clicked="OnFeatureClicked"  />
+                    HorizontalOptions="Fill"
+                    Clicked="OnFeatureClicked"/>
 
             </VerticalStackLayout>
 
+            <!-- Footer -->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Margin="0,40,0,12"
+                Spacing="10"
+                VerticalOptions="Center">
 
+                <HorizontalStackLayout Spacing="4">
+                    <Image
+                        Source="github.png"
+                        WidthRequest="15"
+                        HeightRequest="15"
+                        VerticalOptions="Center"/>
 
-<HorizontalStackLayout
-    HorizontalOptions="Center"
-    Margin="0,40,0,15"
-    Spacing="12"
-    VerticalOptions="Center">
+                    <Label
+                        Text="Source Code"
+                        FontSize="11"
+                        TextColor="#800000"
+                        TextDecorations="Underline"
+                        VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSourceCodeTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
 
-    <!-- GitHub Source Code -->
-    <HorizontalStackLayout Spacing="4">
-        <Image
-            Source="github.png"
-            WidthRequest="16"
-            HeightRequest="16"
-            VerticalOptions="Center" />
+                <Label Text="|" FontSize="11" TextColor="#AAAAAA"/>
 
-        <Label
-            Text="Source Code"
-            FontSize="8"
-            TextColor="#800000"
-            TextDecorations="Underline"
-            VerticalOptions="Center">
-            <Label.GestureRecognizers>
-                <TapGestureRecognizer
-                    Tapped="OnSourceCodeTapped" />
-            </Label.GestureRecognizers>
-        </Label>
-    </HorizontalStackLayout>
+                <Label
+                    Text="MIT License"
+                    FontSize="11"
+                    TextColor="#800000"
+                    TextDecorations="Underline"
+                    VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLicenseTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
 
-    <Label Text="|" TextColor="Gray" />
+                <Label Text="|" FontSize="11" TextColor="#AAAAAA"/>
 
-    <!-- MIT License -->
-    <Label
-        Text="MIT License"
-        FontSize="8"
-        TextColor="#800000"
-        TextDecorations="Underline"
-        VerticalOptions="Center">
-        <Label.GestureRecognizers>
-            <TapGestureRecognizer
-                Tapped="OnLicenseTapped" />
-        </Label.GestureRecognizers>
-    </Label>
+                <Label
+                    Text="Aashish Raj"
+                    FontSize="11"
+                    TextColor="#800000"
+                    TextDecorations="Underline"
+                    VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnWebsiteTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
 
-    <Label Text="|" TextColor="Gray" />
-
-    <!-- Personal Website -->
-    <Label
-        Text="Aashish Raj"
-        FontSize="8"
-        TextColor="#800000"
-        TextDecorations="Underline"
-        VerticalOptions="Center">
-        <Label.GestureRecognizers>
-            <TapGestureRecognizer
-                Tapped="OnWebsiteTapped" />
-        </Label.GestureRecognizers>
-    </Label>
-
-</HorizontalStackLayout>
-
+            </HorizontalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
