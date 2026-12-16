@@ -1,0 +1,82 @@
+name: Suupef RRMS Android Releases
+
+on:
+  push:
+    branches:
+      - development
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
+
+      - name: Restore dependencies
+        run: dotnet restore Suupef.RRMS/Suupef.RRMS.csproj
+
+      - name: Build APK
+        run: |
+          dotnet build Suupef.RRMS/Suupef.RRMS.csproj \
+            -f net10.0-android \
+            -c Debug \
+            -t:SignAndroidPackage \
+            -p:AndroidPackageFormat=apk
+
+      - name: Locate APK
+        id: apk
+        run: |
+          APK=$(find Suupef.RRMS/bin/Debug/net10.0-android \
+            -name '*Signed.apk' -type f | head -n 1)
+
+          if [ -z "$APK" ]; then
+            echo "Signed APK not found"
+            exit 1
+          fi
+
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="dev-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+            TITLE="Suupef RRMS Development"
+            gh release create "$TAG" "${{ steps.apk.outputs.path }}" \
+              --title "$TITLE" \
+              --notes "Development build: $GITHUB_SHA" \
+              --target "$GITHUB_SHA" \
+              --prerelease
+          else
+            if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "Production releases must be triggered from main."
+              exit 1
+            fi
+
+            TAG="prod-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+            gh release create "$TAG" "${{ steps.apk.outputs.path }}" \
+              --title "Suupef RRMS Production" \
+              --notes "Production build: $GITHUB_SHA" \
+              --target "$GITHUB_SHA"
+          fi
