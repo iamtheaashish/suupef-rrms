@@ -163,41 +163,61 @@ public partial class SettingsPage : ContentPage
         }
     }
 
-    private async void OnClearDatabaseClicked(
-        object sender, EventArgs e)
+    
+private async void OnClearDatabaseClicked(object sender, EventArgs e)
+{
+    try
     {
-        try
+        bool confirm = await DisplayAlert(
+            "Delete All Records?",
+            "This will permanently delete every retailer stored on this device. This action cannot be undone.",
+            "Delete Everything",
+            "Cancel");
+
+        if (!confirm)
+            return;
+
+        bool finalConfirm = await DisplayAlert(
+            "Final Confirmation",
+            "Are you absolutely sure you want to clear the database?",
+            "Yes, Continue",
+            "Cancel");
+
+        if (!finalConfirm)
+            return;
+
+        string password = await DisplayPromptAsync(
+            "Password Required",
+            "Enter the password to permanently delete all records.\n\nHint: goluaashish",
+            "Confirm",
+            "Cancel",
+            "Enter password",
+            -1,
+            Keyboard.Default,
+            "");
+
+        if (password != "goluaashish")
         {
-            bool confirm = await DisplayAlert(
-                "Delete All Records?",
-                "This will permanently delete every retailer stored on this device. This action cannot be undone.",
-                "Delete Everything",
-                "Cancel");
-
-            if (!confirm)
-                return;
-
-            bool finalConfirm = await DisplayAlert(
-                "Final Confirmation",
-                "Are you absolutely sure you want to clear the database?",
-                "Yes, Delete",
-                "Cancel");
-
-            if (!finalConfirm)
-                return;
-
-            int deleted = await _csvService.ClearDatabaseAsync();
-
-            await RefreshCountAsync();
-
             await DisplayAlert(
-                "Database Cleared",
-                $"{deleted} retailer records deleted.",
+                "Access Denied",
+                "Incorrect password. Database deletion cancelled.",
                 "OK");
+
+            return;
         }
-        catch (Exception ex)
-        {
-            await DisplayAlert("Error", ex.Message, "OK");
-        }
+
+        int deleted = await _csvService.ClearDatabaseAsync();
+
+        await RefreshCountAsync();
+
+        await DisplayAlert(
+            "Database Cleared",
+            $"{deleted} retailer records deleted.",
+            "OK");
     }
+    catch (Exception ex)
+    {
+        await DisplayAlert("Error", ex.Message, "OK");
+    }
+}
 }
