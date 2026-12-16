@@ -77,7 +77,7 @@
                     FontSize="17"
                     FontAttributes="Bold"
                     HorizontalOptions="Fill"
-                    Clicked="OnFeatureClicked"/>
+                    Clicked="OnSettingsClicked"/>
 
             </VerticalStackLayout>
 

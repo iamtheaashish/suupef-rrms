@@ -1,0 +1,101 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Suupef.RRMS.Views.Settings.SettingsPage"
+    BackgroundColor="#F7F7F9"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,45,20,30" Spacing="20">
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Settings"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="#800000"/>
+
+                <Label Text="Manage your app and retailer data"
+                       FontSize="13"
+                       TextColor="#777777"/>
+            </VerticalStackLayout>
+
+            <!-- Data Management -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="DATA MANAGEMENT"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#888888"/>
+
+                <Button Text="Export Retailers (CSV)"
+                        HeightRequest="58"
+                        BackgroundColor="White"
+                        TextColor="#800000"
+                        BorderColor="#E5E5E5"
+                        BorderWidth="1"
+                        CornerRadius="12"
+                        Clicked="OnExportClicked"/>
+
+                <Button Text="Import Retailers (CSV)"
+                        HeightRequest="58"
+                        BackgroundColor="White"
+                        TextColor="#800000"
+                        BorderColor="#E5E5E5"
+                        BorderWidth="1"
+                        CornerRadius="12"
+                        Clicked="OnImportClicked"/>
+
+                <Button Text="Download CSV Template"
+                        HeightRequest="58"
+                        BackgroundColor="White"
+                        TextColor="#800000"
+                        BorderColor="#E5E5E5"
+                        BorderWidth="1"
+                        CornerRadius="12"
+                        Clicked="OnTemplateClicked"/>
+            </VerticalStackLayout>
+
+            <!-- Database -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="DATABASE"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#888888"/>
+
+                <Border BackgroundColor="White"
+                        Stroke="#E5E5E5"
+                        StrokeThickness="1"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 12">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Stored Retailers"
+                               FontSize="14"
+                               TextColor="#777777"/>
+
+                        <Label x:Name="RetailerCountLabel"
+                               Text="Loading..."
+                               FontSize="25"
+                               FontAttributes="Bold"
+                               TextColor="#800000"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Delete All Database Records"
+                        HeightRequest="58"
+                        BackgroundColor="#FFF0F0"
+                        TextColor="#C62828"
+                        BorderColor="#F0CCCC"
+                        BorderWidth="1"
+                        CornerRadius="12"
+                        Clicked="OnClearDatabaseClicked"/>
+            </VerticalStackLayout>
+
+            <Label Text="Suupef RRMS · Version 1.0"
+                   FontSize="11"
+                   TextColor="#999999"
+                   HorizontalOptions="Center"
+                   Margin="0,15,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

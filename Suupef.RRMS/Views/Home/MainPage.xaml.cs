@@ -2,6 +2,7 @@
 using Suupef.RRMS.Views.Shared;
 using Suupef.RRMS.Views.Data;
 using Suupef.RRMS.Views.Home;
+using Suupef.RRMS.Views.Settings;
 
 namespace Suupef.RRMS;
 
@@ -45,5 +46,10 @@ public partial class MainPage : ContentPage
     private async void OnViewNearbyClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(NearbyRetailersPage));
+    }
+
+    private async void OnSettingsClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(SettingsPage));
     }
 }

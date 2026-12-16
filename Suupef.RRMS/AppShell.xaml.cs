@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.Extensions.DependencyInjection;
 using Suupef.RRMS.Views.Data;
+using Suupef.RRMS.Views.Settings;
 
 namespace Suupef.RRMS;
 
@@ -25,6 +26,9 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute(
 			nameof(EditRetailerPage), 
 			new RetailerRouteFactory<EditRetailerPage>());
+        Routing.RegisterRoute(
+            nameof(SettingsPage),
+            new RetailerRouteFactory<SettingsPage>());
     }
 }
 
