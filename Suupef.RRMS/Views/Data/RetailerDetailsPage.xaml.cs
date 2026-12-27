@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Suupef.RRMS.Data;
-using Suupef.RRMS.Data.Models;
 
 namespace Suupef.RRMS.Views.Data;
 
