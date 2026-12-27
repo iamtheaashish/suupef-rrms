@@ -61,6 +61,39 @@
                 </VerticalStackLayout>
             </Border>
 
+<!-- Retailer Notes -->
+<Border BackgroundColor="White"
+        Stroke="#E5E5E5"
+        StrokeThickness="1"
+        StrokeShape="RoundRectangle 16"
+        Padding="18">
+
+    <VerticalStackLayout Spacing="14">
+
+        <Label Text="Retailer Notes"
+               FontSize="17"
+               FontAttributes="Bold"
+               TextColor="#800000"/>
+
+        <Label x:Name="NotesCountLabel"
+               Text="0/5 Notes"
+               FontSize="13"
+               TextColor="#777777"/>
+
+        <VerticalStackLayout x:Name="NotesList"
+                             Spacing="12"/>
+
+        <Button Text="Add Note"
+                Clicked="OnAddNoteClicked"
+                BackgroundColor="#800000"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="48"/>
+
+    </VerticalStackLayout>
+</Border>
+
             <!-- Location Information -->
             <Border
                 BackgroundColor="White"
